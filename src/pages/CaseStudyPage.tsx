@@ -1,4 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ProjectMedia } from '../components/ProjectMedia';
+import { Reveal } from '../components/Reveal';
 import { PROFILE, PROJECTS, RESEARCH_PAPERS } from '../data/portfolioData';
 
 interface CaseStudyPageProps {
@@ -79,25 +81,39 @@ export function CaseStudyPage({
       </header>
 
       {/* Overview & Problem */}
-      <section className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-3">
-          <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
-            01. Project Overview
-          </h2>
-          <p className="text-sm leading-[1.7] text-[#3D444B]">{project.caseStudy.overview}</p>
-        </div>
+      <Reveal>
+        <ProjectMedia
+          imagePath={project.imagePath}
+          imageAlt={project.imageAlt}
+          projectTitle={project.title}
+          className="project-media--case-study"
+        />
+      </Reveal>
 
-        <div className="rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-3">
-          <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
-            02. Problem &amp; Operational Need
-          </h2>
-          <p className="text-sm leading-[1.7] text-[#3D444B]">{project.caseStudy.problem}</p>
-        </div>
+      <section className="grid gap-8 md:grid-cols-2">
+        <Reveal className="h-full">
+          <div className="h-full rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-3">
+            <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
+              01. Project Overview
+            </h2>
+            <p className="text-sm leading-[1.7] text-[#3D444B]">{project.caseStudy.overview}</p>
+          </div>
+        </Reveal>
+
+        <Reveal className="h-full" delayMs={70}>
+          <div className="h-full rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-3">
+            <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
+              02. Problem &amp; Operational Need
+            </h2>
+            <p className="text-sm leading-[1.7] text-[#3D444B]">{project.caseStudy.problem}</p>
+          </div>
+        </Reveal>
       </section>
 
       {/* Responsibilities & Methods */}
       <section className="grid gap-8 md:grid-cols-12">
-        <div className="md:col-span-7 rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
+        <Reveal className="md:col-span-7 h-full">
+        <div className="h-full rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
           <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
             03. Specific Responsibilities
           </h2>
@@ -109,9 +125,10 @@ export function CaseStudyPage({
               </li>
             ))}
           </ul>
-        </div>
+        </div></Reveal>
 
-        <div className="md:col-span-5 rounded-xl border border-[#E2E5DC] bg-[#F3F5EE] p-6 sm:p-7 space-y-4">
+        <Reveal className="md:col-span-5 h-full" delayMs={70}>
+        <div className="h-full rounded-xl border border-[#E2E5DC] bg-[#F3F5EE] p-6 sm:p-7 space-y-4">
           <h2 className="text-xs font-semibold tracking-wide text-[#5D8210]">
             04. Technologies &amp; Methods
           </h2>
@@ -125,12 +142,13 @@ export function CaseStudyPage({
               </li>
             ))}
           </ul>
-        </div>
+        </div></Reveal>
       </section>
 
       {/* Deliverables & Results */}
       <section className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
+        <Reveal className="h-full">
+        <div className="h-full rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
           <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
             05. Concrete Deliverables
           </h2>
@@ -144,9 +162,10 @@ export function CaseStudyPage({
               </li>
             ))}
           </ul>
-        </div>
+        </div></Reveal>
 
-        <div className="rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
+        <Reveal className="h-full" delayMs={70}>
+        <div className="h-full rounded-xl border border-[#E2E5DC] bg-white p-6 sm:p-7 space-y-4">
           <h2 className="text-xs font-semibold tracking-wide text-[#A85E06]">
             06. Results &amp; Evidence
           </h2>
@@ -158,7 +177,7 @@ export function CaseStudyPage({
               </li>
             ))}
           </ul>
-        </div>
+        </div></Reveal>
       </section>
 
       {/* Kilifisher Companion Papers if viewing Kilifisher */}

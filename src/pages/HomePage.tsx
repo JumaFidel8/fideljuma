@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
 import { ServiceExplorer } from '../components/ServiceExplorer';
+import { ProjectMedia } from '../components/ProjectMedia';
+import { Reveal } from '../components/Reveal';
 import {
   EXPERIENCE_ITEMS,
   HOME_EVIDENCE_STRIP,
@@ -193,86 +195,95 @@ export function HomePage({
 
         {/* Two Priority Flagships */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {[kilifisher, wkfn].map((project) => (
-            <article
-              key={project.slug}
-              className="flex flex-col justify-between rounded-xl border border-[#E2E5DC] bg-white p-7 transition-colors hover:border-[#7BA623]"
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F676F]">
-                  <span className="font-semibold text-[#5D8210]">{project.categoryLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{project.yearOrPeriod}</span>
+          {[kilifisher, wkfn].map((project, index) => (
+            <Reveal key={project.slug} className="h-full" delayMs={index * 90}>
+              <article className="flex h-full flex-col justify-between rounded-xl border border-[#E2E5DC] bg-white p-7 transition-colors hover:border-[#7BA623]">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F676F]">
+                    <span className="font-semibold text-[#5D8210]">{project.categoryLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.yearOrPeriod}</span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold tracking-tight text-[#C9760E]">
+                    {project.title}
+                  </h3>
+
+                  <ProjectMedia
+                    imagePath={project.imagePath}
+                    imageAlt={project.imageAlt}
+                    projectTitle={project.title}
+                  />
+
+                  <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
+
+                  <div className="border-t border-[#E2E5DC] pt-4 text-xs text-[#5F676F] space-y-1">
+                    <p>
+                      <span className="font-semibold text-[#121619]">Role: </span>
+                      {project.roleAttribution}
+                    </p>
+                    <p>{project.tags.join(' · ')}</p>
+                  </div>
                 </div>
 
-                <h3 className="font-display text-xl font-bold tracking-tight text-[#C9760E]">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
-
-                <div className="border-t border-[#E2E5DC] pt-4 text-xs text-[#5F676F] space-y-1">
-                  <p>
-                    <span className="font-semibold text-[#121619]">Role: </span>
-                    {project.roleAttribution}
-                  </p>
-                  <p>{project.tags.join(' · ')}</p>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onSelectCaseStudy(project.slug)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#5D8210] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4C6B0C] cursor-pointer"
-                >
-                  <span>Read case study</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#121619] hover:text-[#A85E06]"
+                <div className="mt-6 flex flex-wrap items-center gap-4 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCaseStudy(project.slug)}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#5D8210] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4C6B0C] cursor-pointer"
                   >
-                    <span>{project.liveLabel ?? 'Visit link'}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
-            </article>
+                    <span>Read case study</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#121619] hover:text-[#A85E06]"
+                    >
+                      <span>{project.liveLabel ?? 'Visit link'}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
         {/* Supporting Operational Case Studies + Kilifisher Research Highlight */}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {[applausy, kefsswa].map((project) => (
-            <article
-              key={project.slug}
-              className="flex flex-col justify-between rounded-xl border border-[#E2E5DC] bg-white p-6"
-            >
-              <div className="space-y-3">
-                <p className="text-xs text-[#5F676F]">
-                  {project.sector} · {project.yearOrPeriod}
-                </p>
-                <h3 className="font-display text-lg font-semibold text-[#C9760E]">
-                  {project.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E2E5DC]">
-                <button
-                  type="button"
-                  onClick={() => onSelectCaseStudy(project.slug)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D8210] hover:underline cursor-pointer"
-                >
-                  <span>View operational scope</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </article>
+          {[applausy, kefsswa].map((project, index) => (
+            <Reveal key={project.slug} className="h-full" delayMs={index * 75}>
+              <article className="flex h-full flex-col justify-between rounded-xl border border-[#E2E5DC] bg-white p-6">
+                <div className="space-y-3">
+                  <p className="text-xs text-[#5F676F]">
+                    {project.sector} · {project.yearOrPeriod}
+                  </p>
+                  <h3 className="font-display text-lg font-semibold text-[#C9760E]">
+                    {project.title}
+                  </h3>
+                  <ProjectMedia
+                    imagePath={project.imagePath}
+                    imageAlt={project.imageAlt}
+                    projectTitle={project.title}
+                  />
+                  <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-[#E2E5DC]">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCaseStudy(project.slug)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D8210] hover:underline cursor-pointer"
+                  >
+                    <span>View operational scope</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </article>
+            </Reveal>
           ))}
 
           {/* Research Series Summary Card */}
@@ -284,6 +295,11 @@ export function HomePage({
               <h3 className="font-display text-lg font-semibold text-[#121619]">
                 Published Research on Sustainable Fisheries ICT
               </h3>
+              <ProjectMedia
+                imagePath={kilifisher.imagePath}
+                imageAlt={kilifisher.imageAlt}
+                projectTitle="Kilifisher research series"
+              />
               <p className="text-sm leading-relaxed text-[#3D444B]">
                 Three companion papers examining mobile system architecture, livelihood impact, and
                 data-driven governance in Kilifi County, Kenya.

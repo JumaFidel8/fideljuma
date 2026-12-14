@@ -115,7 +115,10 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#121619]">
       <Navbar currentPage={route.page} onNavigate={navigate} />
 
-      <main className="no-print flex-1">
+      <main
+        key={`${route.page}-${route.caseStudySlug ?? route.insightSlug ?? 'index'}`}
+        className="no-print portfolio-route flex-1"
+      >
         {route.page === 'home' && (
           <HomePage
             onNavigate={navigate}

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { PROFILE, PROJECTS, RESEARCH_PAPERS } from '../data/portfolioData';
+import { ProjectMedia } from '../components/ProjectMedia';
+import { Reveal } from '../components/Reveal';
 import type { ProjectCategory } from '../types/portfolio';
 
 interface ProjectsPageProps {
@@ -74,60 +76,67 @@ export function ProjectsPage({ onSelectCaseStudy }: ProjectsPageProps) {
 
         {/* Project Cards Grid */}
         <div className="grid gap-6 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.slug}
-              className={`flex flex-col justify-between rounded-xl border bg-white p-6 sm:p-7 transition-colors hover:border-[#7BA623] ${
-                project.featured ? 'border-[#CBD4BA]' : 'border-[#E2E5DC]'
-              }`}
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F676F]">
-                  <span className="font-semibold text-[#5D8210]">{project.categoryLabel}</span>
-                  <span>{project.yearOrPeriod}</span>
+          {filteredProjects.map((project, index) => (
+            <Reveal key={project.slug} className="h-full" delayMs={Math.min(index, 5) * 55}>
+              <article
+                className={`flex h-full flex-col justify-between rounded-xl border bg-white p-6 sm:p-7 transition-colors hover:border-[#7BA623] ${
+                  project.featured ? 'border-[#CBD4BA]' : 'border-[#E2E5DC]'
+                }`}
+              >
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F676F]">
+                    <span className="font-semibold text-[#5D8210]">{project.categoryLabel}</span>
+                    <span>{project.yearOrPeriod}</span>
+                  </div>
+
+                  <div>
+                    <h2 className="font-display text-xl font-bold tracking-tight text-[#C9760E]">
+                      {project.title}
+                    </h2>
+                    <p className="mt-1 text-xs font-medium text-[#5F676F]">{project.sector}</p>
+                  </div>
+
+                  <ProjectMedia
+                    imagePath={project.imagePath}
+                    imageAlt={project.imageAlt}
+                    projectTitle={project.title}
+                  />
+
+                  <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
+
+                  <div className="rounded-lg bg-[#FAFAF8] border border-[#E2E5DC] px-4 py-3 text-xs space-y-1">
+                    <p className="text-[#121619]">
+                      <span className="font-semibold">Contribution: </span>
+                      {project.roleAttribution}
+                    </p>
+                    <p className="text-[#5F676F]">{project.tags.join(' · ')}</p>
+                  </div>
                 </div>
 
-                <div>
-                  <h2 className="font-display text-xl font-bold tracking-tight text-[#C9760E]">
-                    {project.title}
-                  </h2>
-                  <p className="mt-1 text-xs font-medium text-[#5F676F]">{project.sector}</p>
-                </div>
-
-                <p className="text-sm leading-relaxed text-[#3D444B]">{project.summary}</p>
-
-                <div className="rounded-lg bg-[#FAFAF8] border border-[#E2E5DC] px-4 py-3 text-xs space-y-1">
-                  <p className="text-[#121619]">
-                    <span className="font-semibold">Contribution: </span>
-                    {project.roleAttribution}
-                  </p>
-                  <p className="text-[#5F676F]">{project.tags.join(' · ')}</p>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4 pt-3 border-t border-[#E2E5DC]">
-                <button
-                  type="button"
-                  onClick={() => onSelectCaseStudy(project.slug)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#5D8210] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4C6B0C] cursor-pointer"
-                >
-                  <span>View case study</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#121619] hover:text-[#A85E06]"
+                <div className="mt-6 flex flex-wrap items-center gap-4 pt-3 border-t border-[#E2E5DC]">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCaseStudy(project.slug)}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#5D8210] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4C6B0C] cursor-pointer"
                   >
-                    <span>{project.liveLabel ?? 'Visit website'}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
-            </article>
+                    <span>View case study</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#121619] hover:text-[#A85E06]"
+                    >
+                      <span>{project.liveLabel ?? 'Visit website'}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>

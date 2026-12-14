@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Kilifisher coastal data visual</title>
+  <desc id="desc">A small fishing boat above layered coastal water with a mapped landing point.</desc>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#193b46"/><stop offset="1" stop-color="#245d61"/></linearGradient>
+    <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="#dfe8d7"/><stop offset="1" stop-color="#bdceb8"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#e8ede2"/><rect y="182" width="800" height="268" fill="url(#sea)"/>
+  <path d="M0 206c83-20 127 24 215 0s135-22 211 0 137 24 212 0 106-17 162-1v-74H0z" fill="url(#horizon)"/>
+  <path d="M0 279c111-33 151 20 260-8s164-26 268 4 154 20 272-8v183H0z" fill="#2b6c6b" opacity=".76"/>
+  <path d="M0 334c92-31 158 22 252-2s159-23 254 3 178 12 294-15v130H0z" fill="#194852" opacity=".8"/>
+  <g fill="none" stroke="#d3dfc6" stroke-opacity=".48"><path d="M34 294c71-19 121 18 194 0s108-20 182 1 127 16 205-2 118-13 156-5"/><path d="M75 364c66-15 104 11 174-2s116-16 181 2 125 10 188-5 101-11 146-2"/></g>
+  <path d="M266 174h211l-27 31H286z" fill="#d1a45b"/><path d="M343 111h12v62h-12z" fill="#284a44"/><path d="M355 117l85 50h-85z" fill="#f3eee0"/><path d="M342 123l-52 43h52z" fill="#9eb19a"/><path d="M250 203h240" stroke="#193b46" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="585" cy="235" r="25" fill="#e7efdc"/><circle cx="585" cy="235" r="13" fill="#a65b3b"/><path d="M585 268l-15-29h30z" fill="#e7efdc"/>
+  <text x="48" y="56" fill="#214b45" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">KILIFISHER</text>
+  <text x="48" y="81" fill="#708178" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">COASTAL FISHERIES · KILIFI COUNTY</text>
+</svg>

@@ -47,6 +47,8 @@ export interface ProjectItem {
   yearOrPeriod: string;
   featured: boolean;
   summary: string;
+  imagePath: string;
+  imageAlt: string;
   liveUrl?: string;
   liveLabel?: string;
   tags: string[];

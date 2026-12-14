@@ -243,6 +243,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     summary:
       'An offline-first mobile application and three-paper research series addressing catch recordkeeping, GPS landing coordination, and data-driven governance for small-scale fishers in Kilifi County.',
+    imagePath: '/assets/projects/kilifisher-system.svg',
+    imageAlt: 'Illustration of a fishing boat, coastal landing point, and layered sea data',
     liveUrl:
       'https://www.academia.edu/165984727/Design_and_Implementation_of_an_ICT_Based_Fishermen_Management_System_for_Sustainable_Fisheries_in_Kilifi_County_Kenya',
     liveLabel: 'Read Technical Paper',
@@ -288,6 +290,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     summary:
       'Institutional website, donor mobilisation positioning, forestry programme structuring, and finance & administration policy documentation for a regional forestry network.',
+    imagePath: '/assets/projects/forestry-website.webp',
+    imageAlt: 'Forestry and agroforestry organization website displayed on a laptop',
     liveUrl: 'https://wkforesters.vercel.app/',
     liveLabel: 'Visit WKFN Website',
     tags: ['Web Platform', 'Institutional Positioning', 'Donor Mobilisation', 'Finance Policy'],
@@ -330,6 +334,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     summary:
       'Integrated ICT service delivery, SaaS licence and IT budget management, vendor coordination, eTIMS invoicing, and statutory KRA iTax compliance for an active HR consultancy.',
+    imagePath: '/assets/projects/applausy-operations.svg',
+    imageAlt: 'Illustrated operations dashboard for finance and IT administration',
     tags: ['IT Service Delivery', 'eTIMS & KRA iTax', 'SaaS & Asset Lifecycle', 'C-Suite Support'],
     caseStudy: {
       overview:
@@ -372,6 +378,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     summary:
       'Dual operational role providing daily end-user helpdesk support for more than 30 staff alongside cash transaction processing, inventory monitoring, and digital financial recordkeeping.',
+    imagePath: '/assets/projects/kefsswa-support.svg',
+    imageAlt: 'Helpdesk resolution and digital recordkeeping interface',
     tags: ['30+ Daily Users', 'Helpdesk Support', 'Cash & Digital Records', 'Inventory Tracking'],
     caseStudy: {
       overview:
@@ -413,6 +421,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Organisational platform presenting community-led environmental restoration, sustainable livelihoods, programme geography, and partnership pathways.',
+    imagePath: '/assets/projects/forestry-planting.webp',
+    imageAlt: 'Two community participants holding young tree seedlings at a nursery',
     liveUrl: 'https://turnaboutkenya.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['Environmental NGO', 'Programme Architecture', 'Web Development'],
@@ -441,6 +451,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Clean institutional web presence articulating educational programmes, mission priorities, and stakeholder engagement for an education-focused initiative.',
+    imagePath: '/assets/projects/community-learning.webp',
+    imageAlt: 'Children in a classroom setting with their teacher',
     liveUrl: 'https://gesi.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['Education Platform', 'Institutional Web', 'Stakeholder Clarity'],
@@ -469,6 +481,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Community and faith-based organisation website providing ministry overview, outreach programmes, and accessible contact pathways.',
+    imagePath: '/assets/projects/hope-builder.webp',
+    imageAlt: 'Hope Builder outreach image with a family',
     liveUrl: 'https://faithwalkingministries.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['Community Platform', 'Outreach', 'Web Design'],
@@ -497,6 +511,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Commercial technology business website showcasing IT hardware solutions, technical services, and green-tech positioning.',
+    imagePath: '/assets/projects/digital-literacy.webp',
+    imageAlt: 'Digital literacy training and technology services homepage',
     liveUrl: 'https://opya-comp-tech-hub.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['IT Retail & Services', 'GreenTech', 'Business Website'],
@@ -525,6 +541,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Commercial beverage brand website built for product presentation, brand storytelling, and wholesale or retail business enquiries.',
+    imagePath: '/assets/projects/suvella-products.webp',
+    imageAlt: 'Suvella pineapple, watermelon and orange-pineapple drink packaging',
     liveUrl: 'https://suvella-drinks.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['Consumer Brand', 'Product Showcase', 'Business Enquiries'],
@@ -553,6 +571,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Property-sector digital platform designed to present real estate listings, advisory credibility, and client viewing enquiries.',
+    imagePath: '/assets/projects/prestige-residences.webp',
+    imageAlt: 'Prestige Residences real estate website design',
     liveUrl: 'https://prestigeproperties.vercel.app/',
     liveLabel: 'Visit Website',
     tags: ['Real Estate', 'Property Showcase', 'Lead Capture'],
@@ -581,6 +601,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     summary:
       'Personal brand and artist platform built for music identity, visual storytelling, and audience/booking engagement—distinct from corporate and NGO templates.',
+    imagePath: '/assets/projects/weynz-lavie-creative.svg',
+    imageAlt: 'Artist and music brand visual with vinyl record and sound wave',
     liveUrl: 'https://weynzlavie.vercel.app/',
     liveLabel: 'Visit Artist Platform',
     tags: ['Music Identity', 'Creative Branding', 'Personal Platform'],

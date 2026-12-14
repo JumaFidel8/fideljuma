@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Applausy operations visual</title>
+  <desc id="desc">A finance and technology operations dashboard with reconciled records and a rising activity line.</desc>
+  <rect width="800" height="450" fill="#f2eee5"/>
+  <circle cx="670" cy="52" r="144" fill="#d8e1d0"/><circle cx="730" cy="438" r="150" fill="#e5d7bd" opacity=".6"/>
+  <rect x="92" y="80" width="565" height="292" rx="8" fill="#fffdf8" stroke="#d7d6cb"/>
+  <path d="M92 129h565" stroke="#d7d6cb"/><circle cx="118" cy="105" r="5" fill="#b76544"/><circle cx="137" cy="105" r="5" fill="#d4ac69"/><circle cx="156" cy="105" r="5" fill="#7c9677"/>
+  <text x="118" y="163" fill="#556957" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">OPERATIONS OVERVIEW</text>
+  <text x="118" y="193" fill="#263b31" font-family="Georgia,serif" font-size="24">Clear records. Steady operations.</text>
+  <rect x="118" y="217" width="142" height="59" rx="4" fill="#edf1e8"/><rect x="274" y="217" width="142" height="59" rx="4" fill="#f5efe4"/><rect x="430" y="217" width="202" height="59" rx="4" fill="#edf1e8"/>
+  <text x="132" y="239" fill="#7b8379" font-family="Arial,sans-serif" font-size="8" letter-spacing="1">IT SUPPORT</text><text x="132" y="260" fill="#315b45" font-family="Georgia,serif" font-size="18">People first</text>
+  <text x="288" y="239" fill="#7b8379" font-family="Arial,sans-serif" font-size="8" letter-spacing="1">FINANCE</text><text x="288" y="260" fill="#a85d42" font-family="Georgia,serif" font-size="18">On record</text>
+  <text x="444" y="239" fill="#7b8379" font-family="Arial,sans-serif" font-size="8" letter-spacing="1">COMPLIANCE</text><text x="444" y="260" fill="#315b45" font-family="Georgia,serif" font-size="18">Filed with care</text>
+  <path d="M122 331h480" stroke="#d9d9d0"/><path d="M122 326l75-16 55 9 64-33 59 12 72-45 58 5 71-28" fill="none" stroke="#5d8210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="92" y="411" fill="#315b45" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">APPLAUSY · ICT &amp; FINANCE OPERATIONS</text>
+</svg>
