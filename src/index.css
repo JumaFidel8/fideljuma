@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* EBK-inspired Palette: Crisp White, Charcoal Ink, Olive-Lime, Warm Amber, Vermilion Spark */
+  --color-paper: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3F5EE;
+  --color-ink: #121619;
+  --color-ink-secondary: #3D444B;
+  --color-ink-muted: #5F676F;
+  --color-hairline: #E2E5DC;
+
+  --color-olive: #5D8210;
+  --color-olive-hover: #4C6B0C;
+  --color-olive-bright: #7BA623;
+  --color-olive-tint: #EFF4E3;
+
+  --color-amber-text: #A85E06;
+  --color-amber-display: #C9760E;
+  --color-amber-tint: #FDF6EA;
+
+  --color-vermilion: #DE4D1E;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-olive);
+  }
+
+  ::selection {
+    background-color: #E3ECCD;
+    color: #121619;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
